@@ -7,11 +7,11 @@ use Illuminate\Console\Command;
 class Clear extends Command
 {
     /**
-     * The console command name.
+     * The console command signature.
      *
      * @var string
      */
-    protected $name = 'geoip:clear';
+    protected $signature = 'geoip:clear';
 
     /**
      * The console command description.
@@ -21,21 +21,11 @@ class Clear extends Command
     protected $description = 'Clear GeoIP cached locations.';
 
     /**
-     * Execute the console command for Laravel 5.5 and newer.
-     *
-     * @return void
-     */
-    public function handle()
-    {
-        $this->fire();
-    }
-
-    /**
      * Execute the console command.
      *
      * @return void
      */
-    public function fire()
+    public function handle()
     {
         if ($this->isSupported() === false) {
             return $this->output->error('Default cache system does not support tags');

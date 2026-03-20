@@ -7,11 +7,11 @@ use Illuminate\Console\Command;
 class Update extends Command
 {
     /**
-     * The console command name.
+     * The console command signature.
      *
      * @var string
      */
-    protected $name = 'geoip:update';
+    protected $signature = 'geoip:update';
 
     /**
      * The console command description.
@@ -21,21 +21,11 @@ class Update extends Command
     protected $description = 'Update GeoIP database files to the latest version';
 
     /**
-     * Execute the console command for Laravel 5.5 and newer.
-     *
-     * @return void
-     */
-    public function handle()
-    {
-        $this->fire();
-    }
-
-    /**
      * Execute the console command.
      *
      * @return void
      */
-    public function fire()
+    public function handle()
     {
         // Get default service
         $service = app('geoip')->getService();
